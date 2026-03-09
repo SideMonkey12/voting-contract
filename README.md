@@ -12,17 +12,20 @@ npx hardhat node
 npx hardhat ignition deploy ./ignition/modules/Lock.ts
 ```
 
-
 ## Create Project
-initialize a Node.js project 
+
+initialize a Node.js project
+
 ```node
 npm init -y
 ```
 
 Then you need to install Hardhat
+
 ```node
 npm install --save-dev hardhat@hh2
 ```
+
 ```node
 npx hardhat init
 ```
@@ -31,4 +34,10 @@ or
 
 ```node
 npx hardhat --init
+```
+
+## Compile Contract
+
+```node
+npx hardhat compile
 ```

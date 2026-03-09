@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 
-contract voting {
+contract Voting {
     struct candidate {
         string nameCandidate;
         uint voteCount;
@@ -23,6 +23,8 @@ contract voting {
         _;
     }
 
+    event Candidate(string indexed nameCandidate);
+
     /**
      * Adding candidates who can only be accessed by the contract owner
      * param{String}: name candidate
@@ -31,10 +33,14 @@ contract voting {
     function Add_Candidate(string memory _newCandidate)  public onlyOwner {
         require(!candidateExists[_newCandidate], "Candidate already exists");
 
-        candidates.push(candidate{
-            nameCandidate: _newCandidate
+        candidates.push(candidate({
+            nameCandidate: _newCandidate,
             voteCount: 0
-        })
+        }));
+
+        candidateExists[_newCandidate] = true;
+
+        emit Candidate(_newCandidate);
     }
 
     /**
