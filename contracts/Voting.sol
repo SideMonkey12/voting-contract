@@ -30,17 +30,19 @@ contract Voting {
      * param{String}: name candidate
      * return{array}: candidate names and vote counts
      */
-    function Add_Candidate(string memory _newCandidate)  public onlyOwner {
-        require(!candidateExists[_newCandidate], "Candidate already exists");
+    function Add_Candidate(string[] memory _newCandidate)  public onlyOwner {
+        for (uint i = 0; i < _newCandidate.length; i++) {    
+            require(!candidateExists[_newCandidate[i]], "Candidate already exists");
 
-        candidates.push(candidate({
-            nameCandidate: _newCandidate,
-            voteCount: 0
-        }));
+            candidates.push(candidate({
+                nameCandidate: _newCandidate[i],
+                voteCount: 0
+            }));
 
-        candidateExists[_newCandidate] = true;
+            candidateExists[_newCandidate[i]] = true;
+            emit Candidate(_newCandidate[i]);
+        }
 
-        emit Candidate(_newCandidate);
     }
 
     /**

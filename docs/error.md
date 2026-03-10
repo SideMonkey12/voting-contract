@@ -81,3 +81,32 @@
      voting.connect(otherAccount).Add_Candidate("Prabowo"),
    ).to.be.revertedWith("Only owner can add candidates");
    ```
+
+4. Argument of type '(m: IgnitionModuleBuilder) => void' is not assignable to parameter of type '(m:IgnitionModuleBuilder) => IgnitionModuleResult<string>'.Type 'void' is not assignable to type 'IgnitionModuleResult<string>'.
+   Dalam Hardhat Ignition, setiap modul harus mengembalikan objek yang berisi kontrak-kontrak yang telah didefinisikan. Jika kamu lupa menulis kata kunci return, TypeScript akan menganggap fungsi tersebut bertipe void (kosong), sehingga muncullah pesan:
+
+   contoh salah:
+
+   ```js
+   const { buildModule } = require("@nomicfoundation/hardhat-ignition/modules");
+
+   module.exports = buildModule("MyModule", (m) => {
+     const myContract = m.contract("MyContract");
+
+     // ERROR: Tidak ada return di sini!
+   });
+   ```
+
+   contoh benar:
+
+   ```js
+   const { buildModule } = require("@nomicfoundation/hardhat-ignition/modules");
+
+   module.exports = buildModule("MyModule", (m) => {
+     // 1. Definisikan kontrak
+     const myContract = m.contract("MyContract");
+
+     // 2. WAJIB: Kembalikan objek yang berisi kontrak tersebut
+     return { myContract };
+   });
+   ```
