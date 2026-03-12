@@ -110,8 +110,8 @@ npx hardhat vars set SEPOLIA_PRIVATE_KEY
 
 note : Buka Metamask dan masuk ke Account Details > Export Private Key
 
-Anda sekarang dapat menjalankan penyebaran menggunakan jaringan Sepolia yang baru ditambahkan:
+Deploy ke jaringan Sepolia:
 
 ```js
-npx hardhat ignition deploy ignition/modules/Voting.ts --network sepolia --verify
+npx hardhat run scripts/deploy.ts --network sepolia --verify
 ```
